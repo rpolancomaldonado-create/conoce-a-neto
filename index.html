@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="es-MX">
+<script>if(matchMedia("(prefers-reduced-motion: no-preference)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("js")</script>
 <head>
 <meta charset="utf-8">
 <title>Conoce a Neto</title>
@@ -35,7 +36,7 @@ header a{font:600 15px Sora,sans-serif;color:var(--mtxt);text-decoration:none;pa
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chips span{background:#fff;border:1px solid var(--linea);border-radius:999px;padding:6px 14px;font-size:15px}
 .stage{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:420px}
-.stage .neto{width:min(52%,230px);position:absolute;left:-2%;bottom:0;z-index:2;filter:drop-shadow(0 10px 18px rgba(0,0,0,.08))}
+.stage .neto{width:min(52%,230px);position:absolute;left:-2%;bottom:0;z-index:2}
 
 .phone{width:min(100%,300px);margin-left:auto;background:var(--negro);border-radius:38px;padding:10px;box-shadow:0 24px 48px rgba(11,11,12,.18)}
 .screen{background:#EFE9DD;border-radius:30px;overflow:hidden}
@@ -133,6 +134,34 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
  .bios img{width:140px}
  .piloto img{width:180px;order:-1;margin:0}
 }
+
+a.btn{transition:transform .25s ease,box-shadow .25s ease}
+a.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(11,11,12,.18)}
+.typing{display:inline-flex;gap:4px;padding:12px 14px}
+.typing i{width:7px;height:7px;border-radius:50%;background:#A9AEB3;display:block}
+@media(prefers-reduced-motion:no-preference){
+ .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ .js .rv.on{opacity:1;transform:none}
+ .js .chat .m{opacity:0;transform:translateY(10px) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1.15);transition-delay:var(--d,0s)}
+ .js .chat .m.yo{transform-origin:right bottom}.js .chat .m.n{transform-origin:left bottom}
+ .js .chat.on .m{opacity:1;transform:none}
+ .js .bar s{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+ .js .on .bar s{transform:none}
+ .js .hero .phone{animation:sube 1s cubic-bezier(.2,.7,.2,1) both}
+ .js .hero .neto{animation:entra .9s .35s cubic-bezier(.2,.8,.2,1.2) both,flota 4.5s 1.4s ease-in-out infinite}
+ .js .hero h1,.js .hero .hola,.js .hero .lead,.js .hero .btn,.js .hero .chips{animation:sube .8s cubic-bezier(.2,.7,.2,1) both}
+ .js .hero h1{animation-delay:.08s}.js .hero .lead{animation-delay:.16s}.js .hero .btn{animation-delay:.24s}.js .hero .chips{animation-delay:.32s}
+ .js .piloto img.on,.js .cta img.on{animation:flota 4s ease-in-out infinite}
+ .js .cta img.on{animation:brinca 2.6s ease-in-out infinite}
+ .typing i{animation:punto 1.1s infinite ease-in-out}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+ .vivo::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--mtxt);margin-right:6px;vertical-align:1px;animation:late 1.6s infinite}
+}
+@keyframes sube{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes entra{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes brinca{0%,60%,100%{transform:translateY(0)}70%{transform:translateY(-14px)}80%{transform:translateY(0)}86%{transform:translateY(-5px)}}
+@keyframes punto{0%,60%,100%{opacity:.35;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+@keyframes late{0%,100%{opacity:1}50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -169,7 +198,7 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
 
 <section class="band dia">
  <div class="in">
-  <h2>Un día con Neto</h2>
+  <h2 class="rv">Un día con Neto</h2>
   <p class="sub">Le escribes como le escribirías a alguien de confianza. Él apunta, hace las cuentas y te lo devuelve claro.</p>
   <ol class="pasos" id="pasos"></ol>
   <p class="nota">Los mensajes y cantidades son ejemplos para mostrar cómo funciona.</p>
@@ -179,7 +208,7 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
 <section class="band tab">
  <div class="in">
   <div>
-   <h2>Tu tienda, en una sola pantalla</h2>
+   <h2 class="rv">Tu tienda, en una sola pantalla</h2>
    <p class="sub">Todo lo que le mandas a Neto aparece solo en tu tablero, una página que se actualiza en vivo y que abres desde tu celular con tu propio enlace.</p>
    <ul class="lista">
     <li><b>Cuánto hay en la caja</b> en este momento, cuánto vendiste y cuánto fiaste hoy.</li>
@@ -189,12 +218,12 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
    </ul>
   </div>
   <div>
-   <div class="phone"><div class="screen"><div class="dash">
+   <div class="phone rv"><div class="screen"><div class="dash">
     <div class="hd"><b>Abarrotes Queta</b><span class="vivo">En vivo</span></div>
-    <div class="caja"><small>En caja ahora</small><big>$1,540</big>
+    <div class="caja"><small>En caja ahora</small><big id="cnt">$1,540</big>
      <div class="kpis"><div>Vendido<b>$1,580</b></div><div>Fiado hoy<b>$340</b></div><div>Ventas<b>46</b></div></div>
     </div>
-    <div><h4>Lo que más se vende esta semana</h4><div id="prod"></div></div>
+    <div id="prodw"><h4>Lo que más se vende esta semana</h4><div id="prod"></div></div>
     <div class="tabs"><span class="on">Hoy</span><span>Cobrar</span><span>Fiado</span><span>Semana</span></div>
    </div></div></div>
    <p class="nota">Nombre y cifras de ejemplo.</p>
@@ -204,12 +233,12 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
 
 <section class="band rec">
  <div class="in">
-  <h2>Neto te enseña dónde se te escapa el dinero</h2>
+  <h2 class="rv">Neto te enseña dónde se te escapa el dinero</h2>
   <p class="sub">Cada semana te llega un consejo hecho con las ventas de <b>tu</b> tienda, no con suposiciones. Cambios pequeños que se notan en el cajón.</p>
   <div class="cards">
-   <div class="card"><h3>Que no se te acabe lo que más vendes</h3><p>Cada cliente que pide algo y no lo encuentra es una venta que se lleva otra tienda. Neto te avisa qué se vende más y a qué hora, para que siempre lo tengas.</p><div class="m n">De 7 a 9 de la noche es cuando más sale el refresco de 600. Ten frío para esa hora.</div></div>
-   <div class="card"><h3>Lo que no se mueve, vuélvelo dinero</h3><p>Lo que lleva semanas en el anaquel es dinero tuyo detenido. Neto te dice qué es, para que lo pongas a la vista o dejes de resurtirlo.</p><div class="m n">El jabón de barra casi no salió esta semana. Prueba ponerlo junto al mostrador.</div></div>
-   <div class="card"><h3>Cobra tu fiado sin pasar un mal rato</h3><p>Con la cuenta clara no hay discusión: sabes quién debe, cuánto y desde cuándo, y cobras con confianza.</p><div class="m n">Lupita lleva tres semanas con $240 pendientes. Buen momento para recordárselo.</div></div>
+   <div class="card rv"><h3>Que no se te acabe lo que más vendes</h3><p>Cada cliente que pide algo y no lo encuentra es una venta que se lleva otra tienda. Neto te avisa qué se vende más y a qué hora, para que siempre lo tengas.</p><div class="m n">De 7 a 9 de la noche es cuando más sale el refresco de 600. Ten frío para esa hora.</div></div>
+   <div class="card rv" style="--d:.12s"><h3>Lo que no se mueve, vuélvelo dinero</h3><p>Lo que lleva semanas en el anaquel es dinero tuyo detenido. Neto te dice qué es, para que lo pongas a la vista o dejes de resurtirlo.</p><div class="m n">El jabón de barra casi no salió esta semana. Prueba ponerlo junto al mostrador.</div></div>
+   <div class="card rv" style="--d:.24s"><h3>Cobra tu fiado sin pasar un mal rato</h3><p>Con la cuenta clara no hay discusión: sabes quién debe, cuánto y desde cuándo, y cobras con confianza.</p><div class="m n">Lupita lleva tres semanas con $240 pendientes. Buen momento para recordárselo.</div></div>
   </div>
   <p class="nota">Los mensajes son ejemplos. Tú decides qué hacer; Neto te pone los números claros.</p>
  </div>
@@ -219,7 +248,7 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
  <div class="in">
   <span class="tag">Próximamente</span>
   <div>
-   <h2>Control de inventario</h2>
+   <h2 class="rv">Control de inventario</h2>
    <p>Estamos preparando que Neto también lleve tu mercancía: qué tienes, qué se te está acabando y qué conviene resurtir antes de que te lo pidan y no lo tengas.</p>
   </div>
  </div>
@@ -227,19 +256,19 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
 
 <section class="band facil">
  <div class="in h">
-  <h2>No tienes que aprender nada nuevo</h2>
+  <h2 class="rv">No tienes que aprender nada nuevo</h2>
  </div>
  <div class="in">
-  <div class="pt"><b>1</b><h3>Usas tu WhatsApp</h3><p>No hay que bajar programas ni comprar terminal. Si sabes mandar un mensaje, ya sabes usar a Neto.</p></div>
-  <div class="pt"><b>2</b><h3>Neto pregunta antes</h3><p>Si le falta un dato, te pregunta. Nunca apunta algo sin que tú lo confirmes.</p></div>
-  <div class="pt"><b>3</b><h3>Lo tuyo es tuyo</h3><p>Lo de tu negocio no sale de ahí. No compartimos tus ventas ni tus cuentas con nadie.</p></div>
+  <div class="pt rv"><b>1</b><h3>Usas tu WhatsApp</h3><p>No hay que bajar programas ni comprar terminal. Si sabes mandar un mensaje, ya sabes usar a Neto.</p></div>
+  <div class="pt rv" style="--d:.12s"><b>2</b><h3>Neto pregunta antes</h3><p>Si le falta un dato, te pregunta. Nunca apunta algo sin que tú lo confirmes.</p></div>
+  <div class="pt rv" style="--d:.24s"><b>3</b><h3>Lo tuyo es tuyo</h3><p>Lo de tu negocio no sale de ahí. No compartimos tus ventas ni tus cuentas con nadie.</p></div>
  </div>
 </section>
 
 <section class="band piloto">
  <div class="in">
   <div>
-   <h2>Pruébalo gratis</h2>
+   <h2 class="rv">Pruébalo gratis</h2>
    <p>Estamos arrancando con pocas tiendas, y nos gustaría que la tuya fuera una de ellas. Durante la prueba no pagas nada.</p>
    <ul>
     <li>Te ayudamos a empezar, paso por paso.</li>
@@ -247,15 +276,15 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
     <li>Tu opinión nos ayuda a hacer a Neto a la medida de tiendas como la tuya.</li>
    </ul>
   </div>
-  <img src="img/04_Informando.webp" alt="Neto con su celular, mostrando un aviso">
+  <img class="rv" src="img/04_Informando.webp" alt="Neto con su celular, mostrando un aviso">
  </div>
 </section>
 
 <section class="band bios">
  <div class="in">
-  <img src="img/bios-logo-oscuro.svg" alt="bios">
+  <img class="rv" src="img/bios-logo-oscuro.svg" alt="bios">
   <div>
-   <h2>Quiénes están detrás de Neto</h2>
+   <h2 class="rv">Quiénes están detrás de Neto</h2>
    <p>Neto es de BIOS, un equipo que cree que una tienda de barrio merece la misma buena administración que una empresa grande. Hacemos herramientas sencillas, en el idioma del mostrador, para que el dueño sepa siempre cómo va su negocio.</p>
   </div>
  </div>
@@ -263,8 +292,8 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
 
 <section class="band cta" id="demo">
  <div class="in">
-  <img src="img/06_Celebrando.webp" alt="Neto celebrando">
-  <h2>¿Nos regalas 10 minutos?</h2>
+  <img class="rv" src="img/06_Celebrando.webp" alt="Neto celebrando">
+  <h2 class="rv">¿Nos regalas 10 minutos?</h2>
   <p>Te enseñamos a Neto en tu propio celular, con las ventas de un día de tu tienda. Sin compromiso.</p>
   <p class="chico">Para agendar, contesta el mensaje con el que te llegó esta página.</p>
  </div>
@@ -281,9 +310,23 @@ footer{padding:24px max(5vw,18px) 36px;text-align:center;font-size:14px;color:va
   ['En la noche','Cierre de caja sin calculadora','Al cerrar, Neto te dice cuánto vendiste y cuánto debe haber en la caja. Si algo no cuadra, te avisa.',[['yo','Ya cierro'],['n','Hoy vendiste <em>$2,450</em>. En la caja deben estar <em>$1,900</em>. ¿Los cuentas y me dices?']]],
   ['Cada semana','Tu resumen de la semana','Lo que más se vendió, tus horas más fuertes y consejos para la semana que viene.',[['n','Tu semana: lo que más salió fue el refresco de 600. Tus horas fuertes, de 7 a 9 de la noche. Un consejo: revisa que no te falte refresco frío para esa hora.']]]
  ];
- document.getElementById('pasos').innerHTML=pasos.map(([h,t,p,c])=>`<li class="paso"><div class="t"><span class="hora">${h}</span><div><h3>${t}</h3><p>${p}</p></div></div><div class="chat">${c.map(([w,x])=>`<div class="m ${w}">${x}</div>`).join('')}</div></li>`).join('');
+ document.getElementById('pasos').innerHTML=pasos.map(([h,t,p,c])=>`<li class="paso rv"><div class="t"><span class="hora">${h}</span><div><h3>${t}</h3><p>${p}</p></div></div><div class="chat">${c.map(([w,x])=>`<div class="m ${w}">${x}</div>`).join('')}</div></li>`).join('');
  const prod=[['Refresco 600 ml',142],['Papas','86'],['Huevo (kilo)',54],['Pan dulce',41],['Jabón de barra',6]];
  document.getElementById('prod').innerHTML=prod.map(([n,v],i)=>`<div class="bar${i==prod.length-1?' bajo':''}"><span>${n}</span><span>${v}</span><i><s style="width:${Math.max(4,v/142*100)}%"></s></i></div>`).join('');
+
+ const ro2=document.documentElement.classList.contains('js');
+ document.querySelectorAll('#prod .bar').forEach((b,i)=>b.querySelector('s').style.setProperty('--d',(.15+i*.12)+'s'));
+ document.querySelectorAll('.chat').forEach(c=>{let t=0;c.querySelectorAll('.m').forEach((m,i)=>{m.style.setProperty('--d',t+'s');t+=(m.classList.contains('n')?.7:.45)})});
+ const hero=document.querySelector('.hero .chat');
+ if(ro2){
+  const hm=[...hero.querySelectorAll('.m')];
+  hm.forEach((m,i)=>m.style.setProperty('--d',(.6+i*.9)+'s'));
+  setTimeout(()=>hero.classList.add('on'),50);
+  const cnt=document.getElementById('cnt');
+  const count=()=>{const t0=performance.now(),D=1400;const f=n=>{const k=Math.min(1,(n-t0)/D),e=1-(1-k)**3;cnt.textContent='$'+Math.round(1540*e).toLocaleString('en-US');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('on');el.querySelectorAll('.chat').forEach(c=>c.classList.add('on'));if(el.contains(cnt))count();io.unobserve(el)}),{threshold:.18,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv,.paso .chat').forEach(el=>io.observe(el));
+ }
 }
 </script>
 </body>
